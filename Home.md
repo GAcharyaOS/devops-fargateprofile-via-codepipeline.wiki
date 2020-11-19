@@ -8,7 +8,7 @@ The AWS services and capabilities in play to realize this solution are: AWS Code
 # Deployment Pipeline Solution Design
 The solution template SetupDeploymentPipeline.json file when used, will create CF resource stack, which includes your artifact store, pipeline, and change-detection resources, such as your Amazon CloudWatch Events rule. After you create your resource stack in AWS CloudFormation, you can view your pipeline in the AWS CodePipeline console. The pipeline is a two-stage pipeline with a CodeCommit source stage and a CodeDeploy deployment stage as depicted in the diagram below:
 
- ![](Diagram.png)
+![](https://github.com/GAcharyaOS/devops-fargateprofile-via-codepipeline/blob/master/Diagram.png)
 
 Flow:
 1.	DevOps Admin commits Fargate Profile CF Template
