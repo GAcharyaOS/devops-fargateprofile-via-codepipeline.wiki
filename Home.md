@@ -1,5 +1,3 @@
-Welcome to the devops-fargateprofile-via-codepipeline wiki!
-
 # Overview
 Through the steps discussed in the sections below, you can automate the creation of infrastructure that includes a pipeline connected to a CodeCommit source repository, picks up new / changed CloudFormation (CF) template from the repository and deploys the template into the environment.
 The solution is composed of 2 templates:
@@ -40,19 +38,21 @@ There are three main steps in launching this solution: preparing an AWS account 
 
 Create CF stack using AWS CloudFormation template file SetupDeploymentPipeline.json. 
 You can create the Stack by uploading the template using AWS Management Console (or CLI, if you prefer). Refer [CF document](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-create-stack.html) for steps on how to create the stack.
+
 Before you launch the stack, review the architecture, resources configuration. The template includes default settings that you can further customize to your environment, if you like. 
+
 Make sure to supply desired value for the following parameters when launching the stack:
-•	RepositoryName: Name of the CodeCommit repository you’d like created as part of the stack creation. This repo will house CF template to be used by Code pipeline to deploy resources. Default is “FargateRepo”. 
-•	BranchName: Branch Name for the repository. Default is “master”.
-•	CodePipelineArtifactStoreBucket: It is the S3 bucket name created in Step 1 above. Default is “fargatepipelinebucket”
-•	FPTemplateName: This is the initial Fargate profile CloudFormation template name uploaded to S3 bucket. Default is “FargateProfile.json”
+1. RepositoryName: Name of the CodeCommit repository you’d like created as part of the stack creation. This repo will house CF template to be used by Code pipeline to deploy resources. Default is “FargateRepo”. 
+1. BranchName: Branch Name for the repository. Default is “master”.
+1. CodePipelineArtifactStoreBucket: It is the S3 bucket name created in Step 1 above. Default is “fargatepipelinebucket”
+1. FPTemplateName: This is the initial Fargate profile CloudFormation template name uploaded to S3 bucket. Default is “FargateProfile.json”
 
 **Create Details**
 Here’s a listing of the key AWS resources that are created when this stack is launched:
-•	IAM – Policy and Role
-•	CodeCommit Repository – Hosts Fargate Profile templates for deployment
-•	CloudWatchEventRule – To trigger the execution of Code pipeline
-•	CodePipeline – deployment pipeline with CodeCommit Integration and CodeDeploy stage.
+* IAM – Policy and Role
+* CodeCommit Repository – Hosts Fargate Profile templates for deployment
+* CloudWatchEventRule – To trigger the execution of Code pipeline
+* CodePipeline – deployment pipeline with CodeCommit Integration and CodeDeploy stage.
 
 CLI Example
 Alternatively, you can launch the same stack from the command line. For details, refer [Create Stack via CLI](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-cli-creating-stack.html ) 
